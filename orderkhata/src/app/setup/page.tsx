@@ -107,7 +107,7 @@ export default function SetupPage() {
                 onChange={(e) => setForm((p) => ({ ...p, defaultDeliveryCharge: e.target.value }))}
               />
             </div>
-            <Button type="submit" className="w-full bg-emerald-600 hover:bg-emerald-700" disabled={loading}>
+            <Button type="submit" className="w-full bg-teal-600 hover:bg-teal-700" disabled={loading}>
               {loading ? m("loading") : m("save")}
             </Button>
           </form>

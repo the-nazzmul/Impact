@@ -75,7 +75,7 @@ export default function SettingsPage() {
                 />
               </div>
             ))}
-            <Button className="bg-emerald-600 hover:bg-emerald-700" onClick={() => void save()} disabled={loading}>
+            <Button className="bg-teal-600 hover:bg-teal-700" onClick={() => void save()} disabled={loading}>
               {m("save")}
             </Button>
           </CardContent>

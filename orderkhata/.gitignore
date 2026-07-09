@@ -38,6 +38,9 @@ yarn-error.log*
 *.db
 *.db-journal
 
+# uploads
+/storage/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

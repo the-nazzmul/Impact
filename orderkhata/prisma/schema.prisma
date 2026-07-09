@@ -99,6 +99,8 @@ model Order {
   notes           String?
   courierName     String?
   trackingNumber  String?
+  paymentTransactionId String?
+  paymentScreenshotPath String?
   source          OrderSource   @default(MANUAL)
   version         Int           @default(1)
   deletedAt       DateTime?

@@ -20,13 +20,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#059669",
+  themeColor: "#0d9488",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="bn" className={`${geist.variable} ${notoBengali.variable} h-full`}>
-      <body className="min-h-full bg-slate-50 font-sans text-slate-900 antialiased">
+      <body className="min-h-full bg-slate-100 font-sans text-slate-900 antialiased">
         <AuthProvider>
           <LocaleProvider>
             {children}

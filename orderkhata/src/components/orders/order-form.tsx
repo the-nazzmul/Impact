@@ -213,7 +213,7 @@ export function OrderForm({ initial, onSuccess, submitUrl = "/api/orders" }: Ord
         </CardContent>
       </Card>
 
-      <Button type="submit" className="w-full bg-emerald-600 hover:bg-emerald-700" disabled={loading}>
+      <Button type="submit" className="h-14 w-full bg-teal-600 text-base hover:bg-teal-700" disabled={loading}>
         {loading ? m("loading") : m("save")}
       </Button>
     </form>

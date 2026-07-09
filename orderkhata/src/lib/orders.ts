@@ -1,5 +1,7 @@
 import type { Order, PaymentMethod, PaymentStatus, OrderStatus } from "@/generated/prisma/client";
 
+export type { OrderStatus, PaymentStatus, PaymentMethod };
+
 export type OrderItem = {
   name: string;
   quantity: number;

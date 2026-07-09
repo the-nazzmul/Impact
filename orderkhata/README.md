@@ -7,6 +7,7 @@ WhatsApp & Facebook shop order tracker for Bangladesh.
 - Order management (NEW → PACKED → SHIPPED → DELIVERED)
 - Payment tracking (bKash, Nagad, COD) with due amounts
 - Bengali + English UI
+- bKash payment screenshot upload with transaction ID
 - WhatsApp message templates (confirm, payment reminder, shipping)
 - Public order form per shop (`/s/your-shop-slug`)
 - Plan limits (Free: 30 orders/month)
