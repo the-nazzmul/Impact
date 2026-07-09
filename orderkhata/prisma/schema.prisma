@@ -1,0 +1,126 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Plan {
+  FREE
+  STARTER
+  PRO
+}
+
+enum OrderStatus {
+  NEW
+  PACKED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  UNPAID
+  PARTIAL
+  PAID
+}
+
+enum PaymentMethod {
+  BKASH
+  NAGAD
+  COD
+  OTHER
+}
+
+enum OrderSource {
+  MANUAL
+  PUBLIC_FORM
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  phone        String?
+  locale       String    @default("bn")
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  shop         Shop?
+  sessions     Session[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Shop {
+  id                    String   @id @default(cuid())
+  userId                String   @unique
+  name                  String
+  slug                  String   @unique
+  bkashNumber           String?
+  nagadNumber           String?
+  defaultDeliveryCharge Int      @default(0)
+  plan                  Plan     @default(FREE)
+  planExpiresAt         DateTime?
+  publicFormEnabled     Boolean  @default(true)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+  user                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orders                Order[]
+
+  @@index([slug])
+}
+
+model Order {
+  id              String        @id @default(cuid())
+  shopId          String
+  customerName    String
+  customerPhone   String
+  customerAddress String?
+  items           String
+  totalAmount     Int
+  advancePaid     Int           @default(0)
+  paymentMethod   PaymentMethod @default(COD)
+  paymentStatus   PaymentStatus @default(UNPAID)
+  status          OrderStatus   @default(NEW)
+  notes           String?
+  courierName     String?
+  trackingNumber  String?
+  source          OrderSource   @default(MANUAL)
+  version         Int           @default(1)
+  deletedAt       DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  shop            Shop          @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  events          OrderEvent[]
+
+  @@index([shopId, deletedAt])
+  @@index([shopId, status])
+  @@index([shopId, paymentStatus])
+  @@index([shopId, createdAt])
+  @@index([customerPhone])
+}
+
+model OrderEvent {
+  id        String   @id @default(cuid())
+  orderId   String
+  action    String
+  payload   String?
+  createdAt DateTime @default(now())
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+}

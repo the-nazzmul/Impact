@@ -1,0 +1,41 @@
+services:
+  app1:
+    build: .
+    environment:
+      DATABASE_URL: file:/app/data/dev.db
+      JWT_SECRET: ${JWT_SECRET:-docker-dev-secret-minimum-32-characters-long}
+      NODE_ENV: production
+    volumes:
+      - orderkhata_data:/app/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  app2:
+    build: .
+    environment:
+      DATABASE_URL: file:/app/data/dev.db
+      JWT_SECRET: ${JWT_SECRET:-docker-dev-secret-minimum-32-characters-long}
+      NODE_ENV: production
+    volumes:
+      - orderkhata_data:/app/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app1
+      - app2
+
+volumes:
+  orderkhata_data:
